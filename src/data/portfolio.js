@@ -1,18 +1,48 @@
 export const profile = {
-  name: "Mai",
-  title: "Designer",
-  statement: "Selected work by Mai.",
-  status: "Portfolio in progress",
+  name: "Mai Matzner",
+  title: "UX/UI Designer",
+  statement: "Visual Communication student focused on digital product design and usability.",
+  status: "Available for UX/UI opportunities",
+  location: "Rishon LeZion",
   disciplines: ["UX / UI", "Brand identity", "Visual design", "Art direction"],
-  explorations: [],
-  tools: [],
-  bio: "",
-  email: "",
+  explorations: ["Generative design", "Prompt engineering"],
+  tools: ["Figma", "Photoshop", "Illustrator", "InDesign"],
+  bio: "Strong in clean UI, structured thinking, and communication with stakeholders.",
+  email: "matznermai534@gmail.com",
+  phone: "+972-54-530-8994",
+  languages: ["Hebrew — Native", "English — Fluent"],
+  education: [
+    {
+      school: "HIT — Holon Institute of Technology",
+      period: "2024–2026",
+      detail: "Certificate of Program in Visual Communication Design — Interactive Product Design & User Experience",
+    },
+    {
+      school: "Ilan Ramon High School",
+      period: "2017–2021",
+      detail: "Full Matriculation — Extended Studies in Psychology & Sociology",
+    },
+  ],
+  experience: [
+    {
+      title: "Tripmate — Travel Companion App",
+      detail: "Designed location-based social app user flows, wireframes, and high-fidelity prototypes to address solo traveler isolation.",
+    },
+    {
+      title: "Sustainable Fashion Branding",
+      detail: "Developed a scalable visual system for maternity sportswear, translating inclusivity and comfort into identity and packaging.",
+    },
+    {
+      title: "Editorial & Print Design",
+      detail: "Applied typography, grid systems, and visual hierarchy to high-end editorial deliverables.",
+    },
+  ],
+  competencies: ["Problem solving", "Communication", "Collaboration", "Attention to detail"],
   links: {
     github: "https://github.com/bezalel59",
     figma: "",
     linkedin: "",
-    cv: "",
+    cv: "./resume/Mai-Matzner-Resume.pdf",
   },
 };
 

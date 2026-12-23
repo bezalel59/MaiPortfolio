@@ -1,5 +1,29 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { profile } from "../data/portfolio.js";
+
+function CaseProfileCard() {
+  const [expanded, setExpanded] = useState(false);
+  const resumeUrl = profile.links.cv;
+
+  return (
+    <aside className={`case-profile${expanded ? " is-expanded" : ""}`} aria-label="Designer profile">
+      <button className="case-profile-toggle" type="button" aria-expanded={expanded} onClick={() => setExpanded((open) => !open)}>
+        <img src="./profile/mai-profile.jpeg" alt="Mai Matzner" width="96" height="96" />
+        <span className="case-profile-identity"><strong>{profile.name}</strong><small>{profile.title}</small></span>
+        <span className="case-profile-chevron" aria-hidden="true">{expanded ? "−" : "+"}</span>
+      </button>
+      <div className="case-profile-details">
+        <p>{profile.statement}</p>
+        <div className="case-profile-meta"><span>{profile.location}</span><span>{profile.email}</span></div>
+        <div className="case-profile-actions">
+          {resumeUrl && <a href={resumeUrl} target="_blank" rel="noreferrer">View resume <ArrowUpRight size={14} /></a>}
+          {profile.email && <a href={`mailto:${profile.email}`}>Message me <ArrowUpRight size={14} /></a>}
+        </div>
+      </div>
+    </aside>
+  );
+}
 
 // Recreates a Figma "after delay → dissolve" loop: each slide holds, then the next one fades in on top of it.
 function Slideshow({ item, eager }) {
@@ -161,6 +185,7 @@ function BurgerKingCase({ project, onBack }) {
   return (
     <article className="case-study image-case-study is-page-case" style={{ "--page-width": `${project.pageWidth}px` }}>
       <button className="back-link" onClick={onBack}><ArrowLeft size={15} aria-hidden="true" /> All work</button>
+      <CaseProfileCard />
       <header className="gallery-heading">
         <div className="case-kicker"><span>CASE {project.id}</span><span>{project.context}</span></div>
         <h1 dir="auto">{project.title}</h1>
@@ -179,6 +204,7 @@ function ImageGallery({ project, onBack }) {
   return (
     <article className={`case-study image-case-study${project.direction === "rtl" ? " is-rtl" : ""}${project.pageWidth ? " is-page-case" : ""}`} dir={project.direction || "ltr"} style={project.pageWidth ? { "--page-width": `${project.pageWidth}px` } : undefined}>
       <button className="back-link" onClick={onBack}><ArrowLeft size={15} aria-hidden="true" /> All work</button>
+      <CaseProfileCard />
       <header className="gallery-heading">
         <div className="case-kicker"><span>CASE {project.id}</span><span>{project.context}</span></div>
         <h1 dir="auto">{project.title}</h1>
