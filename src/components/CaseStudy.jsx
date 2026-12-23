@@ -5,6 +5,7 @@ import { profile } from "../data/portfolio.js";
 function CaseProfileCard() {
   const [expanded, setExpanded] = useState(false);
   const resumeUrl = profile.links.cv;
+  const messageUrl = `mailto:${profile.email}?subject=${encodeURIComponent("Portfolio inquiry")}`;
 
   return (
     <aside className={`case-profile${expanded ? " is-expanded" : ""}`} aria-label="Designer profile">
@@ -16,9 +17,14 @@ function CaseProfileCard() {
       <div className="case-profile-details">
         <p>{profile.statement}</p>
         <div className="case-profile-meta"><span>{profile.location}</span><span>{profile.email}</span></div>
+        <div className="case-profile-resume">
+          <div><span>TOOLS</span><p>{profile.tools.join(" · ")}</p></div>
+          <div><span>EDUCATION</span><p>{profile.education.map((item) => `${item.school} (${item.period})`).join(" · ")}</p></div>
+          <div><span>EXPERIENCE</span><p>{profile.experience.map((item) => item.title).join(" · ")}</p></div>
+        </div>
         <div className="case-profile-actions">
           {resumeUrl && <a href={resumeUrl} target="_blank" rel="noreferrer">View resume <ArrowUpRight size={14} /></a>}
-          {profile.email && <a href={`mailto:${profile.email}`}>Message me <ArrowUpRight size={14} /></a>}
+          {profile.email && <a href={messageUrl}>Message me <ArrowUpRight size={14} /></a>}
         </div>
       </div>
     </aside>

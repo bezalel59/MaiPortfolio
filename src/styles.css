@@ -162,6 +162,10 @@ kbd { display: inline-flex; min-height: 19px; align-items: center; justify-conte
 .case-profile.is-expanded .case-profile-details { display: block; }
 .case-profile-details p { max-width: 610px; margin: 0 0 9px; color: #4f5b52; font-size: 11px; line-height: 1.55; }
 .case-profile-meta { display: flex; flex-wrap: wrap; gap: 6px 15px; margin-bottom: 10px; color: var(--muted); font: 9px var(--mono); }
+.case-profile-resume { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 11px; }
+.case-profile-resume > div { padding-top: 8px; border-top: 1px solid var(--border); }
+.case-profile-resume span { color: var(--muted); font: 8px var(--mono); }
+.case-profile-resume p { margin: 4px 0 0; color: #4f5b52; font-size: 9px; line-height: 1.45; }
 .case-profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .case-profile-actions a { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-size: 10px; text-decoration: none; }
 .case-profile-actions a:hover { background: #e9ede6; }
@@ -535,6 +539,7 @@ kbd { display: inline-flex; min-height: 19px; align-items: center; justify-conte
   .case-profile-toggle img { width: 40px; height: 40px; }
   .case-profile-details { padding: 0 10px 10px 58px; }
   .case-profile-details p { font-size: 10px; }
+  .case-profile-resume { grid-template-columns: 1fr; gap: 7px; }
   .artwork-gallery.is-board-grid { grid-template-columns: 1fr; row-gap: 10px; }
   .case-intro { padding-top: 20px; }
   .case-meta { gap: 8px; }
