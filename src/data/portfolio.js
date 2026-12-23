@@ -59,6 +59,36 @@ export const caseFiles = [
     links: { figma: "", prototype: "", github: "" },
   },
   {
+    id: "003",
+    title: "Burger King — Website Redesign",
+    description: "Homepage redesign for Burger King with an animated hero that cycles through three meal campaigns.",
+    role: "UX / UI DESIGN",
+    context: "WEBSITE DESIGN",
+    state: "Selected",
+    galleryLayout: "page",
+    pageWidth: 1426,
+    interactive: "burger-king",
+    prototypeUrl: "https://www.figma.com/proto/4JFV5beb8tdPD19Q1DLTAs/Hamburger-Web?node-id=50-419&t=FvVTRcXTBwlaIzWI-1&starting-point-node-id=39%3A306",
+    thumbnail: "./projects/hamburger/02-hero-2-text-free.webp",
+    gallery: [
+      { src: "./projects/hamburger/01-header.webp", width: 1426, height: 202, alt: "Website header with log in button, Burger King logo, main navigation and menu icon" },
+      {
+        type: "slideshow",
+        src: "./projects/hamburger/02-hero-2-text-free.webp",
+        width: 1426,
+        height: 599,
+        // Timing measured from the Figma prototype (after-delay dissolve transitions), in seconds.
+        slides: [
+          { src: "./projects/hamburger/02-hero-2-text-free.webp", hold: 2.1, transition: 3.6, easing: "ease-out", position: "left", tone: "light", background: "#ff8f35", copyLeft: "6.5%", copyTop: "22%", crownGap: "2.1cqw", alt: "Hero slide 1: burger, nuggets, fries and drink on a yellow tray over an orange background" },
+          { src: "./projects/hamburger/02-hero-1-text-free.webp", hold: 1.2, transition: 3.5, easing: "ease-out", position: "right", tone: "light", background: "#5a300d", copyLeft: "66%", copyTop: "35%", crownGap: ".7cqw", alt: "Hero slide 2: double cheeseburger meal with fries and Coca-Cola on a brown background" },
+          { src: "./projects/hamburger/02-hero-3-text-free.webp", hold: 1.6, transition: 1.8, easing: "ease-in-out", position: "left", tone: "dark", background: "#f7efd9", copyLeft: "4%", copyTop: "31.5%", crownGap: ".7cqw", alt: "Hero slide 3: Whopper with fries and cheese bites on a cream background" },
+        ],
+      },
+      { src: "./projects/hamburger/03-footer.webp", width: 1426, height: 223, alt: "Footer with delivery, privacy, shipping, allergen and FAQ links" },
+    ],
+    links: { figma: "", prototype: "", github: "" },
+  },
+  {
     id: "004",
     title: "TripMate — UX/UI",
     description: "אפליקציה לחיבור בין ישראלים שמטיילים לבד בחו״ל.",
