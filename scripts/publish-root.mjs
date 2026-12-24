@@ -16,6 +16,13 @@ const projectsPath = path.join(projectRoot, "projects");
 await mkdir(projectsPath, { recursive: true });
 await cp(path.join(distPath, "projects"), projectsPath, { recursive: true, force: true });
 
+for (const folder of ["profile", "resume"]) {
+	const sourcePath = path.join(distPath, folder);
+	const targetPath = path.join(projectRoot, folder);
+	await mkdir(targetPath, { recursive: true });
+	await cp(sourcePath, targetPath, { recursive: true, force: true });
+}
+
 const rootHtml = await readFile(path.join(projectRoot, "index.html"), "utf8");
 const scriptPath = rootHtml.match(/<script[^>]+src="([^"]+)"/)?.[1];
 const stylePath = rootHtml.match(/<link[^>]+href="([^"]+\.css)"/)?.[1];
@@ -32,5 +39,7 @@ for (const assetPath of [scriptPath, stylePath]) {
 await readFile(path.join(projectsPath, "diyukan", "figma-08.webp"));
 await readFile(path.join(projectsPath, "tripmate", "figma-10.webp"));
 await readFile(path.join(projectsPath, "hamburger", "02-hero-3.webp"));
+await readFile(path.join(projectRoot, "profile", "mai-profile.jpeg"));
+await readFile(path.join(projectRoot, "resume", "Mai-Matzner-Resume.pdf"));
 
 console.log("Published the built site to the repository root for branch-based GitHub Pages.");

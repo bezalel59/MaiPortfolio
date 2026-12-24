@@ -84,7 +84,7 @@ export function AboutView({ profile, onNotice }) {
     <div className="content-view profile-view">
       <SectionHeading eyebrow="PROFILE / RECORD" title="A working profile" detail="A concise snapshot. Edit every value in the central portfolio data file." />
       <section className="profile-sheet">
-        <div className="profile-identity"><div className="profile-avatar">{profile.name.slice(0, 1).toUpperCase()}</div><div><span className="micro-label">NAME / EDITABLE</span><h2>{profile.name}</h2><p>{profile.title}</p></div><span className="profile-status"><i />{profile.status}</span></div>
+        <div className="profile-identity"><img className="profile-avatar" src="./profile/mai-profile.jpeg" alt={profile.name} width="54" height="54" /><div><span className="micro-label">NAME / EDITABLE</span><h2>{profile.name}</h2><p>{profile.title}</p></div><span className="profile-status"><i />{profile.status}</span></div>
         <div className="profile-field"><span className="micro-label">CURRENT STATEMENT</span><p>{profile.statement}</p></div>
         <div className="profile-columns">
           <div className="profile-field"><span className="micro-label">DISCIPLINES</span><div className="tag-list">{profile.disciplines.map((item) => <span className="outline-tag" key={item}>{item}</span>)}</div></div>

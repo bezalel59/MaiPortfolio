@@ -20,7 +20,7 @@ export function Sidebar({ active, onNavigate, onCommand, name, caseCount }) {
   return (
     <aside className="sidebar">
       <a className="brand" href="#overview" onClick={(event) => { event.preventDefault(); onNavigate("overview"); }}>
-        <span className="brand-mark" aria-hidden="true">M</span>
+        <img className="brand-mark" src="./profile/mai-profile.jpeg" alt="" width="34" height="34" />
         <span><strong>{name}<i>.</i></strong><small>DESIGN WORKSPACE</small></span>
       </a>
 

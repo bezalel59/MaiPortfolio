@@ -2,10 +2,19 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { profile } from "../data/portfolio.js";
 
-function CaseProfileCard() {
+function CaseProfileCard({ onNotice }) {
   const [expanded, setExpanded] = useState(false);
   const resumeUrl = profile.links.cv;
   const messageUrl = `mailto:${profile.email}?subject=${encodeURIComponent("Portfolio inquiry")}`;
+  const handleMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      onNotice?.(`Email copied: ${profile.email}`);
+    } catch {
+      onNotice?.(`Email: ${profile.email}`);
+    }
+    window.location.href = messageUrl;
+  };
 
   return (
     <aside className={`case-profile${expanded ? " is-expanded" : ""}`} aria-label="Designer profile">
@@ -24,7 +33,7 @@ function CaseProfileCard() {
         </div>
         <div className="case-profile-actions">
           {resumeUrl && <a href={resumeUrl} target="_blank" rel="noreferrer">View resume <ArrowUpRight size={14} /></a>}
-          {profile.email && <a href={messageUrl}>Message me <ArrowUpRight size={14} /></a>}
+          {profile.email && <button type="button" onClick={handleMessage}>Message me <ArrowUpRight size={14} /></button>}
         </div>
       </div>
     </aside>
@@ -187,11 +196,11 @@ function BurgerKingPrototype({ project }) {
   );
 }
 
-function BurgerKingCase({ project, onBack }) {
+function BurgerKingCase({ project, onBack, onNotice }) {
   return (
     <article className="case-study image-case-study is-page-case" style={{ "--page-width": `${project.pageWidth}px` }}>
       <button className="back-link" onClick={onBack}><ArrowLeft size={15} aria-hidden="true" /> All work</button>
-      <CaseProfileCard />
+      <CaseProfileCard onNotice={onNotice} />
       <header className="gallery-heading">
         <div className="case-kicker"><span>CASE {project.id}</span><span>{project.context}</span></div>
         <h1 dir="auto">{project.title}</h1>
@@ -206,11 +215,11 @@ function BurgerKingCase({ project, onBack }) {
   );
 }
 
-function ImageGallery({ project, onBack }) {
+function ImageGallery({ project, onBack, onNotice }) {
   return (
     <article className={`case-study image-case-study${project.direction === "rtl" ? " is-rtl" : ""}${project.pageWidth ? " is-page-case" : ""}`} dir={project.direction || "ltr"} style={project.pageWidth ? { "--page-width": `${project.pageWidth}px` } : undefined}>
       <button className="back-link" onClick={onBack}><ArrowLeft size={15} aria-hidden="true" /> All work</button>
-      <CaseProfileCard />
+      <CaseProfileCard onNotice={onNotice} />
       <header className="gallery-heading">
         <div className="case-kicker"><span>CASE {project.id}</span><span>{project.context}</span></div>
         <h1 dir="auto">{project.title}</h1>
@@ -232,7 +241,7 @@ function ImageGallery({ project, onBack }) {
   );
 }
 
-export default function CaseStudy({ project, onBack }) {
-  if (project.interactive === "burger-king") return <BurgerKingCase project={project} onBack={onBack} />;
-  return <ImageGallery project={project} onBack={onBack} />;
+export default function CaseStudy({ project, onBack, onNotice }) {
+  if (project.interactive === "burger-king") return <BurgerKingCase project={project} onBack={onBack} onNotice={onNotice} />;
+  return <ImageGallery project={project} onBack={onBack} onNotice={onNotice} />;
 }
