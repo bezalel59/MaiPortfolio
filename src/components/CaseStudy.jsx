@@ -69,12 +69,7 @@ function Slideshow({ item, eager }) {
 }
 
 function BurgerKingLogo({ className = "" }) {
-  return (
-    <span className={`bk-logo ${className}`} aria-hidden="true">
-      <span>BURGER</span>
-      <span>KING</span>
-    </span>
-  );
+  return <img className={`bk-logo-image ${className}`} src="./profile/burger-logo-cutout.png" alt="" width="139" height="151" />;
 }
 
 function BurgerKingMenuIcon() {
