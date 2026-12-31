@@ -41,7 +41,7 @@ export const profile = {
   links: {
     github: "https://github.com/bezalel59",
     figma: "",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/maimatzner",
     cv: "./resume/Mai-Matzner-Resume.pdf",
   },
 };
