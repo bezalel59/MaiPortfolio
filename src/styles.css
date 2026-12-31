@@ -628,3 +628,7 @@ kbd { display: inline-flex; min-height: 19px; align-items: center; justify-conte
   .mobile-search { width: 34px; height: 31px; }
   .mobile-search svg { width: 19px; height: 19px; }
 }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 4px; }
+.profile-action { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 13px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 600; text-decoration: none; }
+.profile-action:hover { border-color: var(--accent); color: var(--accent); }
+.case-profile-actions { flex-wrap: wrap; }

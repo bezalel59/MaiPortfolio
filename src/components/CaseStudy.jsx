@@ -46,6 +46,7 @@ function CaseProfileCard({ onNotice }) {
         <div className="case-profile-actions">
           {resumeUrl && <a href={resumeUrl} target="_blank" rel="noreferrer">View resume <ArrowUpRight size={14} /></a>}
           {profile.email && <button type="button" onClick={handleMessage}>Message me <ArrowUpRight size={14} /></button>}
+          {profile.email && <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent("Portfolio inquiry")}`} target="_blank" rel="noreferrer">Gmail <ArrowUpRight size={14} /></a>}
         </div>
       </div>
     </aside></>

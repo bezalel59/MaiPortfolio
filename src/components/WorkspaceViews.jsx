@@ -87,6 +87,11 @@ export function AboutView({ profile, onNotice }) {
       <SectionHeading eyebrow="PROFILE / RECORD" title="A working profile" detail="A concise snapshot of focus, tools, and current direction." />
       <section className="profile-sheet">
         <div className="profile-identity"><img className="profile-avatar" src="./profile/mai-profile.jpeg" alt={profile.name} width="54" height="54" /><div><span className="micro-label">DESIGNER</span><h2>{profile.name}</h2><p>{profile.title}</p></div><span className="profile-status"><i />{profile.status}</span></div>
+        <div className="profile-actions">
+          {profile.links.cv && <a className="profile-action" href={profile.links.cv} target="_blank" rel="noreferrer">View CV <ArrowUpRight size={14} /></a>}
+          {profile.email && <a className="profile-action" href={`mailto:${profile.email}?subject=${encodeURIComponent("Portfolio inquiry")}`}>Message me <ArrowUpRight size={14} /></a>}
+          {profile.email && <a className="profile-action" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent("Portfolio inquiry")}`} target="_blank" rel="noreferrer">Gmail <ArrowUpRight size={14} /></a>}
+        </div>
         <div className="profile-field"><span className="micro-label">CURRENT STATEMENT</span><p>{profile.statement}</p></div>
         <div className="profile-columns">
           <div className="profile-field"><span className="micro-label">DISCIPLINES</span><div className="tag-list">{profile.disciplines.map((item) => <span className="outline-tag" key={item}>{item}</span>)}</div></div>
@@ -109,6 +114,7 @@ export function ContactView({ profile, onNotice }) {
         {[['Figma', profile.links.figma], ['LinkedIn', profile.links.linkedin], ['Email', profile.email]].filter(([, value]) => value).map(([label, value]) => (
           <a className="contact-link-row" key={label} href={label === "Email" ? `mailto:${value}` : value} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"}><span className="contact-link-icon">{label.slice(0, 2).toUpperCase()}</span><span><strong>{label}</strong><small>{value}</small></span><ArrowUpRight size={17} /></a>
         ))}
+        {profile.email && <a className="contact-link-row" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent("Portfolio inquiry")}`} target="_blank" rel="noreferrer"><span className="contact-link-icon">GM</span><span><strong>Gmail</strong><small>Open a new message in Gmail</small></span><ArrowUpRight size={17} /></a>}
       </div>
     </div>
   );
