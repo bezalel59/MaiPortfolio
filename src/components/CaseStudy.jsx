@@ -1,9 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { profile } from "../data/portfolio.js";
 
 function CaseProfileCard({ onNotice }) {
   const [expanded, setExpanded] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  const sentinelRef = useRef(null);
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setStuck(!entry.isIntersecting),
+      { rootMargin: "-74px 0px 0px 0px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
   const resumeUrl = profile.links.cv;
   const messageUrl = `mailto:${profile.email}?subject=${encodeURIComponent("Portfolio inquiry")}`;
   const handleMessage = async () => {
@@ -17,7 +29,7 @@ function CaseProfileCard({ onNotice }) {
   };
 
   return (
-    <aside className={`case-profile${expanded ? " is-expanded" : ""}`} aria-label="Designer profile">
+    <><span ref={sentinelRef} aria-hidden="true" style={{ display: "block", height: 1 }} /><aside className={`case-profile${expanded ? " is-expanded" : ""}${stuck && !expanded ? " is-stuck" : ""}`} aria-label="Designer profile">
       <button className="case-profile-toggle" type="button" aria-expanded={expanded} onClick={() => setExpanded((open) => !open)}>
         <img src="./profile/mai-profile.jpeg" alt="Mai Matzner" width="96" height="96" />
         <span className="case-profile-identity"><strong>{profile.name}</strong><small>{profile.title}</small></span>
@@ -36,7 +48,7 @@ function CaseProfileCard({ onNotice }) {
           {profile.email && <button type="button" onClick={handleMessage}>Message me <ArrowUpRight size={14} /></button>}
         </div>
       </div>
-    </aside>
+    </aside></>
   );
 }
 
@@ -227,7 +239,7 @@ function ImageGallery({ project, onBack, onNotice }) {
             {!project.galleryLayout && <div className="gallery-counter"><span>{String(index + 1).padStart(2, "0")}</span><i /><span>{String(project.gallery.length).padStart(2, "0")}</span></div>}
             {image.type === "slideshow"
               ? <Slideshow item={image} eager={index < 2} />
-              : <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="eager" fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />}
+              : <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />}
           </figure>
         ))}
       </div>

@@ -91,7 +91,6 @@ export default function App() {
     { label: "About / profile", group: "Workspace", Icon: UserRound, run: () => navigate("about") },
     { label: "Contact", group: "Workspace", Icon: UserRound, run: () => navigate("contact") },
     { label: "GitHub", group: "External", Icon: Github, external: true, run: () => window.open(profile.links.github, "_blank", "noopener,noreferrer") },
-    { label: "Figma", group: "External", Icon: SlidersHorizontal, run: () => notify("Figma link is not available yet.") },
   ];
 
   const renderContent = () => {

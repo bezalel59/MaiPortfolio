@@ -36,9 +36,7 @@ export function Sidebar({ active, onNavigate, onCommand, name, caseCount }) {
       </nav>
 
       <div className="side-bottom">
-        <button className="command-hint" onClick={onCommand} aria-label="Open command palette">
-          <Search size={15} aria-hidden="true" /><span>Quick find</span><kbd><Command size={11} aria-hidden="true" /> K</kbd>
-        </button>
+        <div className="side-note"><span className="status-dot" /><span>Available for UX/UI opportunities<br />Rishon LeZion, Israel</span></div>
         <div className="side-status"><span className="status-dot" /> PERSONAL SPACE</div>
       </div>
     </aside>
@@ -53,12 +51,12 @@ export function Topbar({ title, route, onRecruiter, onCommand, recruiterActive }
         <span>MAI / SPACE</span><span className="crumb-slash">/</span><strong>{isCase ? "CASE FILE" : title.toUpperCase()}</strong>
       </div>
       <div className="topbar-actions">
-        <button className="top-search" onClick={onCommand}><Search size={14} aria-hidden="true" /><span>Find anything</span><kbd>Ctrl K</kbd></button>
+        <button className="top-search" onClick={onCommand}><Search size={14} aria-hidden="true" /><span>Find anything</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd></button>
         <span className="top-divider" aria-hidden="true" />
         <button className={`recruiter-button${recruiterActive ? " is-active" : ""}`} onClick={onRecruiter} aria-pressed={recruiterActive}>
           <span className="recruiter-indicator" />{recruiterActive ? "Exit recruiter" : "Recruiter mode"}
         </button>
-        <button className="mobile-search" onClick={onCommand} aria-label="Open command palette"><Search size={18} /></button>
+        <button className="mobile-search" onClick={onCommand} aria-label="Open command palette"><Search size={20} strokeWidth={2.2} /></button>
       </div>
     </header>
   );

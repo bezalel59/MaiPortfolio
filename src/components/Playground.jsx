@@ -33,7 +33,7 @@ export default function Playground({ onNotice }) {
 
   return (
     <div className="content-view playground-view">
-      <SectionHeading eyebrow="PLAYGROUND / INTERACTION" title="Small things, made tangible" detail="A controlled space for testing interface feedback. Each experiment is independent and touch friendly." />
+      <SectionHeading eyebrow="PLAYGROUND / INTERACTION" title="Small things, made tangible" detail="A controlled space for testing interface feedback. Each experiment is independent and touch-friendly." />
       <section className="experiment-block">
         <div className="experiment-heading"><div><span className="micro-label">EXPERIMENT 001 / BUTTON LAB</span><h2>One action, five states.</h2></div><span className="experiment-readout">STATE / {String(stage + 1).padStart(2, "0")}</span></div>
         <div className="button-lab">

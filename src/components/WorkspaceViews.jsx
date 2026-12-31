@@ -13,7 +13,7 @@ export function CaseRow({ project, onOpen, isLastViewed = false }) {
   return (
     <button className="case-row" onClick={onOpen}>
       <span className="case-row-id">CASE<br /><strong>{project.id}</strong></span>
-      {project.gallery?.length > 0 && <img className="case-row-thumb" src={project.thumbnail || (project.galleryLayout === "page" ? project.gallery[0] : (project.gallery[3] || project.gallery[0])).src} alt="" loading="eager" style={project.galleryLayout === "page" && !project.thumbnail ? { objectPosition: "top" } : undefined} />}
+      {project.gallery?.length > 0 && <img className="case-row-thumb" src={project.thumbnail || (project.galleryLayout === "page" ? project.gallery[0] : (project.gallery[3] || project.gallery[0])).src} alt="" loading="lazy" style={project.galleryLayout === "page" && !project.thumbnail ? { objectPosition: "top" } : undefined} />}
       <span className="case-row-main"><span className="case-row-title"><span dir="auto">{project.title}</span>{isLastViewed && <span className="draft-tag is-selected"><i />Last viewed</span>}</span><span className="case-row-description" dir="auto">{project.description}</span></span>
       <span className="case-row-meta"><span>{project.role}</span><span>{project.context || project.year}</span></span>
       <span className="case-row-action" aria-hidden="true"><ArrowRight size={17} /></span>
@@ -58,10 +58,12 @@ export function Overview({ caseFiles, onOpenCase, onWork, lastViewedId }) {
         <div><span>PROJECTS</span><strong>{String(caseFiles.length).padStart(2, "0")}</strong></div>
         <div><span>DISCIPLINE</span><strong>{featured.role}</strong></div>
         <div><span>IMAGE COLLECTION</span><strong>{String(featured.gallery.length).padStart(2, "0")} <small>original boards</small></strong></div>
+        <div><span>BASED IN</span><strong>RISHON LEZION</strong></div>
+        <div><span>STATUS</span><strong>OPEN TO UX/UI ROLES</strong></div>
       </div>
 
       <section className="overview-cases">
-        <div className="section-bar"><div><span className="micro-label">WORK / INDEX</span><h2>Selected work</h2></div><button className="link-button" onClick={onWork}>View project <ArrowRight size={14} /></button></div>
+        <div className="section-bar"><div><span className="micro-label">WORK / INDEX</span><h2>Selected work</h2></div><button className="link-button" onClick={onWork}>All case files <ArrowRight size={14} /></button></div>
         <div className="case-list">{caseFiles.map((project) => <CaseRow key={project.id} project={project} isLastViewed={project.id === lastViewedId} onOpen={() => onOpenCase(project.id)} />)}</div>
       </section>
 
@@ -93,7 +95,7 @@ export function AboutView({ profile, onNotice }) {
           <div className="profile-field"><span className="micro-label">PROFILE NOTE</span><p className="profile-bio">{profile.bio}</p></div>
         </div>
       </section>
-      <div className="quiet-note"><CircleDot size={15} /><span>{profile.location} · {profile.status}</span></div>
+      <div className="quiet-note"><span className="status-dot" /><span>{profile.location} · {profile.status}</span></div>
     </div>
   );
 }
@@ -104,10 +106,8 @@ export function ContactView({ profile, onNotice }) {
       <SectionHeading eyebrow="CONTACT / LINKS" title="Continue the conversation" detail="The fastest way to reach Mai is by email." />
       <div className="contact-link-list">
         <a className="contact-link-row" href={profile.links.github} target="_blank" rel="noreferrer"><span className="contact-link-icon">GH</span><span><strong>GitHub</strong><small>Code and experiments</small></span><ArrowUpRight size={17} /></a>
-        {[['Figma', profile.links.figma], ['LinkedIn', profile.links.linkedin], ['Email', profile.email]].map(([label, value]) => value ? (
+        {[['Figma', profile.links.figma], ['LinkedIn', profile.links.linkedin], ['Email', profile.email]].filter(([, value]) => value).map(([label, value]) => (
           <a className="contact-link-row" key={label} href={label === "Email" ? `mailto:${value}` : value} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"}><span className="contact-link-icon">{label.slice(0, 2).toUpperCase()}</span><span><strong>{label}</strong><small>{value}</small></span><ArrowUpRight size={17} /></a>
-        ) : (
-          <button className="contact-link-row is-unset" key={label} onClick={() => onNotice(`${label} link is not available yet.`)}><span className="contact-link-icon">{label.slice(0, 2).toUpperCase()}</span><span><strong>{label}</strong><small>Coming soon</small></span><Plus size={17} /></button>
         ))}
       </div>
     </div>
