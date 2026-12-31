@@ -622,3 +622,9 @@ kbd { display: inline-flex; min-height: 19px; align-items: center; justify-conte
   .mobile-search { width: 40px; height: 40px; flex: none; padding: 0; color: var(--ink); }
   .mobile-search svg { display: block; overflow: visible; }
 }
+.profile-status i { background: #60a578; box-shadow: 0 0 0 3px rgb(96 165 120 / 12%); }
+.side-search { margin-top: 10px; }
+@media (max-width: 760px) {
+  .mobile-search { width: 34px; height: 31px; }
+  .mobile-search svg { width: 19px; height: 19px; }
+}

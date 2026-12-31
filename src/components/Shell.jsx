@@ -37,7 +37,10 @@ export function Sidebar({ active, onNavigate, onCommand, name, caseCount }) {
 
       <div className="side-bottom">
         <div className="side-note"><span className="status-dot" /><span>Available for UX/UI opportunities<br />Rishon LeZion, Israel</span></div>
-        <div className="side-status"><span className="status-dot" /> PERSONAL SPACE</div>
+        <button className="command-hint side-search" onClick={onCommand} aria-label="Open command palette">
+          <Search size={15} aria-hidden="true" /><span>Quick find</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd>
+        </button>
+        <div className="side-status">PERSONAL SPACE</div>
       </div>
     </aside>
   );
