@@ -39,7 +39,7 @@ export function Sidebar({ active, onNavigate, onCommand, name, caseCount }) {
         <button className="command-hint" onClick={onCommand} aria-label="Open command palette">
           <Search size={15} aria-hidden="true" /><span>Quick find</span><kbd><Command size={11} aria-hidden="true" /> K</kbd>
         </button>
-        <div className="side-status"><span className="status-dot" /> PERSONAL SPACE <span className="status-version">V.01</span></div>
+        <div className="side-status"><span className="status-dot" /> PERSONAL SPACE</div>
       </div>
     </aside>
   );

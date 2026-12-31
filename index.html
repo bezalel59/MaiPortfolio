@@ -4,15 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f4f0" />
-    <meta name="description" content="MaiPortfolio, an independent product design workspace." />
+    <meta name="description" content="Mai Matzner — UX/UI designer. Selected work in brand identity, mobile apps, and web design." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mai Matzner — UX/UI Designer" />
+    <meta property="og:description" content="Selected work in brand identity, mobile apps, and web design." />
+    <meta property="og:url" content="https://bezalel59.github.io/MaiPortfolio/" />
+    <meta property="og:image" content="https://bezalel59.github.io/MaiPortfolio/projects/mamali/04-digital-campaign.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mai Matzner — UX/UI Designer" />
+    <meta name="twitter:description" content="Selected work in brand identity, mobile apps, and web design." />
+    <meta name="twitter:image" content="https://bezalel59.github.io/MaiPortfolio/projects/mamali/04-digital-campaign.webp" />
     <title>MaiPortfolio / Interface workspace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-D7wTvPl0.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dc-fgjy2.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DV5Hchij.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-skeleton" aria-hidden="true">
+        <div class="boot-side"><span class="boot-bar boot-bar--logo"></span><span class="boot-bar"></span><span class="boot-bar"></span><span class="boot-bar"></span><span class="boot-bar"></span></div>
+        <div class="boot-main"><span class="boot-bar boot-bar--eyebrow"></span><span class="boot-bar boot-bar--title"></span><span class="boot-bar boot-bar--title boot-bar--short"></span><span class="boot-block"></span></div>
+      </div>
+      <style>
+        body{margin:0;background:#f2f4f0}
+        .boot-skeleton{display:flex;min-height:100vh;font-family:system-ui,sans-serif}
+        .boot-side{width:232px;flex:none;border-right:1px solid #dde3da;padding:28px 22px;display:flex;flex-direction:column;gap:18px}
+        .boot-main{flex:1;padding:64px 48px;display:flex;flex-direction:column;gap:16px}
+        .boot-bar{display:block;height:12px;border-radius:6px;background:#dfe5dc;animation:boot-pulse 1.2s ease-in-out infinite}
+        .boot-bar--logo{height:34px;width:70%;margin-bottom:26px}
+        .boot-bar--eyebrow{width:180px}
+        .boot-bar--title{height:44px;width:min(560px,80%)}
+        .boot-bar--short{width:min(340px,55%)}
+        .boot-block{display:block;margin-top:18px;height:min(46vh,420px);border-radius:10px;background:#e4eadf;animation:boot-pulse 1.2s ease-in-out infinite}
+        @keyframes boot-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+        @media (max-width:760px){.boot-side{display:none}.boot-main{padding:36px 20px}}
+        @media (prefers-reduced-motion:reduce){.boot-bar,.boot-block{animation:none}}
+      </style>
+    </div>
   </body>
 </html>

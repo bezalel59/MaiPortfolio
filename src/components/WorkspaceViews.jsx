@@ -9,12 +9,12 @@ export function SectionHeading({ eyebrow, title, detail }) {
   );
 }
 
-export function CaseRow({ project, onOpen }) {
+export function CaseRow({ project, onOpen, isLastViewed = false }) {
   return (
     <button className="case-row" onClick={onOpen}>
       <span className="case-row-id">CASE<br /><strong>{project.id}</strong></span>
       {project.gallery?.length > 0 && <img className="case-row-thumb" src={project.thumbnail || (project.galleryLayout === "page" ? project.gallery[0] : (project.gallery[3] || project.gallery[0])).src} alt="" loading="eager" style={project.galleryLayout === "page" && !project.thumbnail ? { objectPosition: "top" } : undefined} />}
-      <span className="case-row-main"><span className="case-row-title"><span dir="auto">{project.title}</span><span className={`draft-tag${project.state === "Selected" ? " is-selected" : ""}`}><i />{project.state}</span></span><span className="case-row-description" dir="auto">{project.description}</span></span>
+      <span className="case-row-main"><span className="case-row-title"><span dir="auto">{project.title}</span>{isLastViewed && <span className="draft-tag is-selected"><i />Last viewed</span>}</span><span className="case-row-description" dir="auto">{project.description}</span></span>
       <span className="case-row-meta"><span>{project.role}</span><span>{project.context || project.year}</span></span>
       <span className="case-row-action" aria-hidden="true"><ArrowRight size={17} /></span>
     </button>
@@ -34,7 +34,7 @@ function ProjectArtwork({ project, onPointerMove, onOpen }) {
   );
 }
 
-export function Overview({ caseFiles, onOpenCase, onWork }) {
+export function Overview({ caseFiles, onOpenCase, onWork, lastViewedId }) {
   const featured = caseFiles[0];
   const handlePointerMove = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -62,19 +62,19 @@ export function Overview({ caseFiles, onOpenCase, onWork }) {
 
       <section className="overview-cases">
         <div className="section-bar"><div><span className="micro-label">WORK / INDEX</span><h2>Selected work</h2></div><button className="link-button" onClick={onWork}>View project <ArrowRight size={14} /></button></div>
-        <div className="case-list">{caseFiles.map((project) => <CaseRow key={project.id} project={project} onOpen={() => onOpenCase(project.id)} />)}</div>
+        <div className="case-list">{caseFiles.map((project) => <CaseRow key={project.id} project={project} isLastViewed={project.id === lastViewedId} onOpen={() => onOpenCase(project.id)} />)}</div>
       </section>
 
     </div>
   );
 }
 
-export function WorkView({ caseFiles, onOpenCase }) {
+export function WorkView({ caseFiles, onOpenCase, lastViewedId }) {
   return (
     <div className="content-view">
       <SectionHeading eyebrow="WORK / INDEX" title="Selected work" detail="Identity, visual systems, and applications." />
       <div className="index-column-labels"><span>CASE</span><span>PREVIEW</span><span>PROJECT</span><span>ROLE / CONTEXT</span></div>
-      <div className="case-list">{caseFiles.map((project) => <CaseRow key={project.id} project={project} onOpen={() => onOpenCase(project.id)} />)}</div>
+      <div className="case-list">{caseFiles.map((project) => <CaseRow key={project.id} project={project} isLastViewed={project.id === lastViewedId} onOpen={() => onOpenCase(project.id)} />)}</div>
     </div>
   );
 }
@@ -82,18 +82,18 @@ export function WorkView({ caseFiles, onOpenCase }) {
 export function AboutView({ profile, onNotice }) {
   return (
     <div className="content-view profile-view">
-      <SectionHeading eyebrow="PROFILE / RECORD" title="A working profile" detail="A concise snapshot. Edit every value in the central portfolio data file." />
+      <SectionHeading eyebrow="PROFILE / RECORD" title="A working profile" detail="A concise snapshot of focus, tools, and current direction." />
       <section className="profile-sheet">
-        <div className="profile-identity"><img className="profile-avatar" src="./profile/mai-profile.jpeg" alt={profile.name} width="54" height="54" /><div><span className="micro-label">NAME / EDITABLE</span><h2>{profile.name}</h2><p>{profile.title}</p></div><span className="profile-status"><i />{profile.status}</span></div>
+        <div className="profile-identity"><img className="profile-avatar" src="./profile/mai-profile.jpeg" alt={profile.name} width="54" height="54" /><div><span className="micro-label">DESIGNER</span><h2>{profile.name}</h2><p>{profile.title}</p></div><span className="profile-status"><i />{profile.status}</span></div>
         <div className="profile-field"><span className="micro-label">CURRENT STATEMENT</span><p>{profile.statement}</p></div>
         <div className="profile-columns">
           <div className="profile-field"><span className="micro-label">DISCIPLINES</span><div className="tag-list">{profile.disciplines.map((item) => <span className="outline-tag" key={item}>{item}</span>)}</div></div>
-          <div className="profile-field"><span className="micro-label">TOOLS</span><div className="tag-list">{profile.tools.length ? profile.tools.map((item) => <span className="outline-tag" key={item}>{item}</span>) : <button className="placeholder-inline" onClick={() => onNotice("Add your tools in the tools array in src/data/portfolio.js.")}>Add tools in portfolio.js <ArrowUpRight size={13} /></button>}</div></div>
-          <div className="profile-field"><span className="micro-label">CURRENTLY EXPLORING</span><div className="tag-list">{profile.explorations.length ? profile.explorations.map((item) => <span className="outline-tag" key={item}>{item}</span>) : <button className="placeholder-inline" onClick={() => onNotice("Add current explorations in src/data/portfolio.js.")}>Add topics in portfolio.js <ArrowUpRight size={13} /></button>}</div></div>
-          <div className="profile-field"><span className="micro-label">PROFILE NOTE</span><p className="profile-bio">{profile.bio || "No biography added. Keep this short and grounded in what you want people to know."}</p></div>
+          <div className="profile-field"><span className="micro-label">TOOLS</span><div className="tag-list">{profile.tools.length ? profile.tools.map((item) => <span className="outline-tag" key={item}>{item}</span>) : <button className="placeholder-inline" onClick={() => onNotice("Tools will be listed here soon.")}>Tools coming soon <ArrowUpRight size={13} /></button>}</div></div>
+          <div className="profile-field"><span className="micro-label">CURRENTLY EXPLORING</span><div className="tag-list">{profile.explorations.length ? profile.explorations.map((item) => <span className="outline-tag" key={item}>{item}</span>) : <button className="placeholder-inline" onClick={() => onNotice("Current explorations will be listed here soon.")}>Coming soon <ArrowUpRight size={13} /></button>}</div></div>
+          <div className="profile-field"><span className="micro-label">PROFILE NOTE</span><p className="profile-bio">{profile.bio}</p></div>
         </div>
       </section>
-      <div className="quiet-note"><CircleDot size={15} /><span>No companies, education, or achievements are assumed in this profile.</span></div>
+      <div className="quiet-note"><CircleDot size={15} /><span>{profile.location} · {profile.status}</span></div>
     </div>
   );
 }
@@ -101,13 +101,13 @@ export function AboutView({ profile, onNotice }) {
 export function ContactView({ profile, onNotice }) {
   return (
     <div className="content-view contact-view">
-      <SectionHeading eyebrow="CONTACT / LINKS" title="Continue the conversation" detail="Only verified links are enabled. Add the rest when you are ready." />
+      <SectionHeading eyebrow="CONTACT / LINKS" title="Continue the conversation" detail="The fastest way to reach Mai is by email." />
       <div className="contact-link-list">
         <a className="contact-link-row" href={profile.links.github} target="_blank" rel="noreferrer"><span className="contact-link-icon">GH</span><span><strong>GitHub</strong><small>Code and experiments</small></span><ArrowUpRight size={17} /></a>
         {[['Figma', profile.links.figma], ['LinkedIn', profile.links.linkedin], ['Email', profile.email]].map(([label, value]) => value ? (
           <a className="contact-link-row" key={label} href={label === "Email" ? `mailto:${value}` : value} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"}><span className="contact-link-icon">{label.slice(0, 2).toUpperCase()}</span><span><strong>{label}</strong><small>{value}</small></span><ArrowUpRight size={17} /></a>
         ) : (
-          <button className="contact-link-row is-unset" key={label} onClick={() => onNotice(`Add ${label} in src/data/portfolio.js when ready.`)}><span className="contact-link-icon">{label.slice(0, 2).toUpperCase()}</span><span><strong>{label}</strong><small>Not added yet</small></span><Plus size={17} /></button>
+          <button className="contact-link-row is-unset" key={label} onClick={() => onNotice(`${label} link is not available yet.`)}><span className="contact-link-icon">{label.slice(0, 2).toUpperCase()}</span><span><strong>{label}</strong><small>Coming soon</small></span><Plus size={17} /></button>
         ))}
       </div>
     </div>
